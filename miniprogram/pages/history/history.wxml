@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">📋 历史记录</view>
+    
+    <view wx:if="{{historyList.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+      <view class="empty-text">暂无历史记录</view>
+      <view class="empty-hint">快去生成第一条文案吧~</view>
+    </view>
+    
+    <view wx:else class="history-list">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="timestamp">
+        <view class="item-header">
+          <view class="item-date">{{item.date}}</view>
+          <view class="item-platform">{{item.platformText}}</view>
+        </view>
+        
+        <view class="item-content">
+          <view class="item-title">{{item.title}}</view>
+          <view class="item-text">{{item.content}}</view>
+          <view class="item-keywords">
+            <text wx:for="{{item.keywords}}" wx:key="index" class="keyword-tag">{{item}}</text>
+          </view>
+        </view>
+        
+        <view class="item-actions">
+          <button class="action-btn copy-btn" bindtap="copyItem" data-index="{{index}}">复制</button>
+          <button class="action-btn delete-btn" bindtap="deleteItem" data-index="{{index}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+  {
+    "pages": [
+      "pages/index/index"
+    ],
+    "window": {
+      "backgroundTextStyle": "light",
+      "navigationBarBackgroundColor": "#1677ff",
+      "navigationBarTitleText": "餐厅文案生成器",
+      "navigationBarTextStyle": "white",
+      "backgroundColor": "#f5f5f5"
+    },
+    "networkTimeout": {
+      "request": 30000,
+      "downloadFile": 30000
+    },
+    "permission": {
+      "scope.writePhotosAlbum": {
+        "desc": "保存图片到相册"
+      }
+    },
+    "requiredBackgroundModes": [],
+    "sitemapLocation": "sitemap.json"
+  }

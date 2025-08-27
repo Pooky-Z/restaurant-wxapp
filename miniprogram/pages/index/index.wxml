@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 照片上传区域 -->
+  <view class="section">
+    <view class="section-title">📸 拍几张美照看看吧~</view>
+    <view class="upload-area" wx:if="{{imageUrls.length === 0}}" bindtap="chooseImages">
+      <image class="upload-icon" src="/images/upload.png" mode="aspectFit"></image>
+      <view class="upload-text">点击上传照片</view>
+      <view class="upload-hint">支持9张图片，帮你写超赞文案！</view>
+    </view>
+    
+    <view class="image-preview" wx:if="{{imageUrls.length > 0}}">
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{imageUrls}}" wx:key="index">
+          <image src="{{item}}" mode="aspectFill" class="preview-image"></image>
+          <view class="remove-overlay" bindtap="removeImage" data-index="{{index}}">
+            <text class="remove-icon">×</text>
+          </view>
+        </view>
+        <view class="add-image-btn" wx:if="{{imageUrls.length < 9}}" bindtap="chooseImages">
+          <text class="add-icon">+</text>
+        </view>
+      </view>
+      <view class="image-count">已选{{imageUrls.length}}/9张</view>
+    </view>
+  </view>
+
+  <!-- 关键词选择区域 -->
+  <view class="section">
+    <view class="section-title">🎯 选几个你喜欢的词叭</view>
+    <button class="refresh-btn" bindtap="refreshKeywords">换一换~</button>
+    
+    <view class="keywords-container">
+      <view 
+        class="keyword-tag {{item.selected ? 'active' : ''}}" 
+        wx:for="{{keywords}}" 
+        wx:key="index"
+        bindtap="toggleKeyword"
+        data-index="{{index}}"
+      >
+        {{item.text}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 平台选择 -->
+  <view class="section">
+    <view class="section-title">📱 选择平台</view>
+    <radio-group class="platform-group" bindchange="changePlatform">
+      <label class="platform-label" wx:for="{{platforms}}" wx:key="value">
+        <radio value="{{item.value}}" checked="{{item.value === selectedPlatform}}">{{item.name}}</radio>
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button class="btn-primary generate-btn" bindtap="generateContent" loading="{{loading}}">
+    {{loading ? 'AI生成中...' : '✨ AI生成文案'}}
+  </button>
+
+  <!-- 文案展示区域 -->
+  <view class="section" wx:if="{{title && content}}">
+    <!-- 标题展示 -->
+    <view class="content-section">
+      <view class="content-header">
+        <view class="section-title">📋 标题</view>
+        <button class="copy-btn" bindtap="copyTitle">复制标题</button>
+      </view>
+      <view class="content-box">
+        <textarea class="textarea" value="{{title}}" disabled="{{true}}"></textarea>
+      </view>
+    </view>
+
+    <!-- 正文展示 -->
+    <view class="content-section">
+      <view class="content-header">
+        <view class="section-title">📝 正文</view>
+        <button class="copy-btn" bindtap="copyContent">复制正文</button>
+      </view>
+      <view class="content-box">
+        <textarea class="textarea" value="{{content}}" disabled="{{true}}" auto-height="{{true}}"></textarea>
+      </view>
+    </view>
+
+    <!-- 使用提示 -->
+    <view class="tips-box">
+      <view class="tips-title">💡 使用提示：</view>
+      <view class="tips-text">
+        • 可直接复制到小红书、美团或大众点评发布
+        • 建议根据实际体验适当调整内容
+        • 添加店铺地址和具体价格信息会更实用
+      </view>
+    </view>
+  </view>
+</view>

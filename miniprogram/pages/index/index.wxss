@@ -1,0 +1,264 @@
+/* 页面容器 */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 区块样式 */
+.section {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.5rpx;
+}
+
+/* 上传区域 */
+.upload-area {
+  border: 2rpx dashed #d9d9d9;
+  border-radius: 16rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  background-color: #fafafa;
+  transition: all 0.3s;
+}
+
+.upload-area:active {
+  background-color: #f0f0f0;
+}
+
+.upload-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.upload-hint {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 多图片预览 */
+.image-preview {
+  padding: 20rpx;
+  background-color: #f8f8f8;
+  border-radius: 16rpx;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.image-item {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40rpx;
+  height: 40rpx;
+  background-color: rgba(255, 77, 79, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.remove-icon {
+  color: white;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.add-image-btn {
+  aspect-ratio: 1;
+  border: 2rpx dashed #d9d9d9;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafafa;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #999;
+}
+
+.image-count {
+  text-align: center;
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 10rpx;
+}
+
+/* 原有的单图样式移除，使用新的多图样式 */
+
+/* 关键词样式 */
+.keywords-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.keyword-tag {
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #e1e5e9;
+  color: #5c6670;
+  background-color: #f8f9fa;
+  transition: all 0.2s;
+  box-shadow: 0 1rpx 3rpx rgba(0, 0, 0, 0.05);
+}
+
+.keyword-tag.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.3);
+}
+
+.refresh-btn {
+  float: right;
+  font-size: 24rpx;
+  color: #1677ff;
+  padding: 8rpx 20rpx;
+  border: 2rpx solid #1677ff;
+  border-radius: 20rpx;
+  background-color: #fff;
+}
+
+/* 平台选择 */
+.platform-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.platform-label {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.platform-label radio {
+  margin-right: 20rpx;
+}
+
+/* 生成按钮 */
+.generate-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 30rpx 0;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+  letter-spacing: 1rpx;
+}
+
+.generate-btn:active {
+  opacity: 0.9;
+}
+
+/* 内容展示 */
+.content-section {
+  margin-bottom: 30rpx;
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.content-box {
+  background-color: #f0f5ff;
+  border-left: 6rpx solid #1677ff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  background-color: transparent;
+  border: none;
+  line-height: 1.6;
+}
+
+.copy-btn {
+  background-color: #1677ff;
+  color: white;
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+/* 使用提示 */
+.tips-box {
+  background-color: #fff7e6;
+  border: 2rpx solid #ffd591;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-top: 30rpx;
+}
+
+.tips-title {
+  color: #d46b08;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.tips-text {
+  color: #d46b08;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.tips-text li {
+  margin-bottom: 10rpx;
+}
